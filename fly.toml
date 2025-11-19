@@ -1,0 +1,47 @@
+# Fly.io configuration for Letta Hello World Agent
+# Learn more: https://fly.io/docs/reference/configuration/
+
+app = "letta-hello-world"
+primary_region = "iad"
+
+# Build configuration
+[build]
+
+# HTTP service configuration
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  # HTTP service options
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+# VM resources
+[vm]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
+
+# Environment variables (non-sensitive)
+[env]
+  PORT = "8080"
+  PYTHONUNBUFFERED = "1"
+
+# Persistent storage for Letta data
+[mounts]
+  source = "letta_data"
+  destination = "/app/.letta"
+
+# Secrets (set these using: flyctl secrets set KEY=VALUE)
+# Required secrets:
+# - OPENAI_API_KEY: Your OpenAI API key
+#
+# Set with: flyctl secrets set OPENAI_API_KEY=sk-...

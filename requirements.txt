@@ -1,0 +1,16 @@
+# Letta - Stateful LLM agent framework
+letta>=0.3.0
+
+# Web framework
+flask>=3.0.0
+gunicorn>=21.2.0
+
+# Required for Letta
+openai>=1.0.0
+anthropic>=0.7.0
+
+# Database support (Letta uses SQLite by default, but supports PostgreSQL)
+psycopg2-binary>=2.9.9
+
+# Utilities
+python-dotenv>=1.0.0
